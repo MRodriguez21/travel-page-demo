@@ -32,34 +32,38 @@ const faqs = [
 
 export function FaqSection() {
   return (
-    <section id="faq" className="py-16 sm:py-24">
+    <section id="faq" className="relative py-16 sm:py-24">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#f6f0e4] via-[#f3ecdf] to-[#efe6d6]" />
       <Container>
         <SectionHeading
           eyebrow="FAQ"
           title="Todo claro antes de reservar"
           description="Respondemos las dudas más comunes sobre pagos, cambios, inclusiones y acompañamiento para que decidas con confianza."
         />
-        <FadeIn className="mx-auto mt-10 max-w-3xl">
-          <Accordion
-            variant="splitted"
-            itemClasses={{
-              base: "bg-[#fbf8f2] border border-[#d8ccb9] shadow-[0_18px_30px_-30px_rgba(68,55,40,0.75)]",
-            }}
-          >
-            {faqs.map((faq) => (
-              <AccordionItem
-                key={faq.key}
-                aria-label={faq.question}
-                title={faq.question}
-                classNames={{
-                  title: "text-[#2f2b24]",
-                  content: "text-[#62594d]",
-                }}
-              >
-                {faq.answer}
-              </AccordionItem>
-            ))}
-          </Accordion>
+        <FadeIn className="mx-auto mt-10 max-w-4xl">
+          <div className="rounded-[1.75rem] border border-[#d8ccb7] bg-[#fbf8f1]/90 p-4 shadow-[0_20px_45px_-32px_rgba(71,57,39,0.6)] sm:p-6">
+            <Accordion
+              variant="light"
+              showDivider={false}
+              itemClasses={{
+                base: "mb-3 rounded-2xl border border-[#d9ccb8] bg-[#f8f3e8] px-2 shadow-[0_14px_24px_-24px_rgba(69,55,38,0.7)] transition-colors hover:bg-[#f6f0e3]",
+                trigger: "py-4 px-3",
+                title: "text-[15px] font-semibold text-[#2f2b24]",
+                indicator: "text-[#627247]",
+                content: "px-3 pb-4 text-[15px] leading-7 text-[#62594d]",
+              }}
+            >
+              {faqs.map((faq) => (
+                <AccordionItem
+                  key={faq.key}
+                  aria-label={faq.question}
+                  title={faq.question}
+                >
+                  {faq.answer}
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </FadeIn>
       </Container>
     </section>

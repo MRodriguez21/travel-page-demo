@@ -53,7 +53,7 @@ export function FeaturesSection() {
                       <Chip
                         radius="full"
                         variant="flat"
-                        className="w-fit whitespace-nowrap border border-white/25 bg-white/20 px-3 py-1 text-xs uppercase leading-none tracking-[0.08em] text-[#faf6ef]"
+                        className="inline-flex w-fit whitespace-nowrap border border-white/25 bg-white/20 px-4 py-1.5 text-sm font-medium uppercase leading-none tracking-[0.06em] text-[#faf6ef]"
                       >
                         {feature.badge}
                       </Chip>
